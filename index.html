@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Istanbul Kebab House – Cheb</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C8933A;
+  --gold-light: #E8B864;
+  --gold-dark: #8B5E1A;
+  --fire: #E84C1A;
+  --ember: #FF7A3D;
+  --dark: #0A0705;
+  --dark2: #130D09;
+  --dark3: #1E1410;
+  --cream: #F5EDD8;
+  --cream2: #EDE0C4;
+  --text: #D4C4A0;
+  --text-dim: #8A7660;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  background:var(--dark);
+  color:var(--cream);
+  font-family:'Barlow',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+}
+
+/* ═══════════════════════════════════════
+   LOADER / INTRO ANIMATION
+═══════════════════════════════════════ */
+#loader{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--dark);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;
+  transition:opacity 0.8s ease, visibility 0.8s ease;
+}
+#loader.hide{opacity:0;visibility:hidden}
+
+.loader-fire{
+  position:absolute;bottom:0;left:0;right:0;height:40%;
+  background:linear-gradient(to top, #6B1A00, #C83A00 30%, #E8680A 60%, transparent);
+  animation:fireRise 2s ease-in-out infinite alternate;
+  filter:blur(20px);
+  opacity:0.7;
+}
+@keyframes fireRise{
+  0%{transform:scaleY(0.8) scaleX(1.05);opacity:0.5}
+  100%{transform:scaleY(1.1) scaleX(0.98);opacity:0.9}
+}
+
+.loader-particles{position:absolute;inset:0;overflow:hidden}
+.loader-particles span{
+  position:absolute;bottom:-10px;
+  width:4px;height:4px;border-radius:50%;
+  background:var(--gold-light);
+  animation:particleRise var(--dur,3s) var(--delay,0s) ease-in infinite;
+  opacity:0;
+}
+@keyframes particleRise{
+  0%{transform:translateY(0) translateX(0);opacity:1}
+  100%{transform:translateY(-100vh) translateX(var(--drift,20px));opacity:0}
+}
+
+.loader-logo{
+  position:relative;z-index:2;
+  text-align:center;
+}
+.loader-crescent{
+  font-size:clamp(4rem,12vw,8rem);
+  animation:crescentSpin 2s cubic-bezier(0.34,1.56,0.64,1) forwards, crescentGlow 1s 1.5s ease forwards;
+  opacity:0;transform:scale(0.2) rotate(-180deg);
+  display:block;
+  color:var(--gold);
+  text-shadow:0 0 40px var(--gold),0 0 80px var(--gold-dark);
+}
+@keyframes crescentSpin{
+  0%{opacity:0;transform:scale(0.2) rotate(-180deg)}
+  100%{opacity:1;transform:scale(1) rotate(0deg)}
+}
+@keyframes crescentGlow{
+  0%{text-shadow:0 0 40px var(--gold)}
+  100%{text-shadow:0 0 60px var(--gold),0 0 120px var(--gold-light),0 0 200px var(--ember)}
+}
+
+.loader-title-line{
+  overflow:hidden;height:1.2em;display:block;
+}
+.loader-title-text{
+  font-family:'Cinzel Decorative',serif;
+  color:var(--cream);
+  display:block;
+  animation:slideUp 0.7s cubic-bezier(0.22,1,0.36,1) forwards;
+  transform:translateY(110%);opacity:0;
+}
+.loader-title-text.l1{font-size:clamp(1.8rem,5vw,3.5rem);animation-delay:0.8s}
+.loader-title-text.l2{font-size:clamp(0.9rem,2.5vw,1.5rem);color:var(--gold);letter-spacing:0.4em;animation-delay:1.1s}
+@keyframes slideUp{
+  to{transform:translateY(0);opacity:1}
+}
+
+.loader-bar{
+  margin-top:2.5rem;width:200px;height:2px;background:rgba(200,147,58,0.2);overflow:hidden;
+  border-radius:2px;position:relative;z-index:2;
+}
+.loader-bar-fill{
+  height:100%;background:linear-gradient(90deg,var(--gold-dark),var(--gold-light),var(--gold-dark));
+  animation:barFill 2.5s ease forwards;transform:scaleX(0);transform-origin:left;
+}
+@keyframes barFill{to{transform:scaleX(1)}}
+
+/* ═══════════════════════════════════════
+   BACKGROUND AMBIENT (persistent)
+═══════════════════════════════════════ */
+.bg-ambient{
+  position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+}
+.bg-glow{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(120px);
+  opacity:0.12;
+  animation:bgFloat 8s ease-in-out infinite alternate;
+}
+.bg-glow.g1{width:60vw;height:60vw;background:var(--fire);top:-20%;left:-20%;animation-delay:0s}
+.bg-glow.g2{width:50vw;height:50vw;background:var(--gold);bottom:-20%;right:-20%;animation-delay:3s}
+.bg-glow.g3{width:40vw;height:40vw;background:var(--ember);top:30%;left:40%;animation-delay:1.5s;opacity:0.07}
+@keyframes bgFloat{
+  0%{transform:translate(0,0) scale(1)}
+  100%{transform:translate(3%,5%) scale(1.1)}
+}
+
+.bg-pattern{
+  position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(45deg, transparent, transparent 60px, rgba(200,147,58,0.025) 60px, rgba(200,147,58,0.025) 61px),
+    repeating-linear-gradient(-45deg, transparent, transparent 60px, rgba(200,147,58,0.025) 60px, rgba(200,147,58,0.025) 61px);
+}
+
+/* ═══════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:1rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background 0.4s,backdrop-filter 0.4s,box-shadow 0.4s;
+}
+nav.scrolled{
+  background:rgba(10,7,5,0.92);
+  backdrop-filter:blur(20px);
+  box-shadow:0 1px 0 rgba(200,147,58,0.2);
+}
+.nav-logo{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(0.85rem,2vw,1.1rem);
+  color:var(--gold);
+  text-decoration:none;
+  letter-spacing:0.05em;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.nav-logo span{color:var(--cream)}
+.nav-links{
+  display:flex;align-items:center;gap:2rem;
+  list-style:none;
+}
+.nav-links a{
+  color:var(--text);text-decoration:none;font-size:0.85rem;
+  letter-spacing:0.08em;text-transform:uppercase;
+  transition:color 0.3s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-3px;left:0;right:0;height:1px;
+  background:var(--gold);transform:scaleX(0);transform-origin:left;
+  transition:transform 0.3s;
+}
+.nav-links a:hover{color:var(--gold-light)}
+.nav-links a:hover::after{transform:scaleX(1)}
+
+.lang-switcher{
+  display:flex;gap:0.4rem;align-items:center;
+}
+.lang-btn{
+  background:none;border:1px solid rgba(200,147,58,0.3);
+  color:var(--text-dim);padding:0.25rem 0.5rem;
+  border-radius:3px;cursor:pointer;font-size:0.7rem;
+  font-family:'Barlow',sans-serif;letter-spacing:0.08em;
+  transition:all 0.3s;text-transform:uppercase;
+}
+.lang-btn.active,.lang-btn:hover{
+  background:var(--gold);color:var(--dark);border-color:var(--gold);
+}
+
+.nav-cta{
+  background:linear-gradient(135deg,var(--gold-dark),var(--gold));
+  color:var(--dark)!important;padding:0.5rem 1.2rem!important;
+  border-radius:4px;font-weight:600!important;
+  transition:all 0.3s!important;
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(200,147,58,0.4)!important}
+.nav-cta::after{display:none!important}
+
+/* Hamburger */
+.hamburger{
+  display:none;flex-direction:column;gap:5px;
+  background:none;border:none;cursor:pointer;padding:5px;
+}
+.hamburger span{
+  display:block;width:24px;height:2px;
+  background:var(--gold);border-radius:2px;
+  transition:all 0.3s;
+}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.mobile-menu{
+  display:none;position:fixed;inset:0;z-index:90;
+  background:rgba(10,7,5,0.98);backdrop-filter:blur(20px);
+  flex-direction:column;align-items:center;justify-content:center;gap:2rem;
+  opacity:0;transform:translateX(100%);transition:all 0.4s cubic-bezier(0.22,1,0.36,1);
+}
+.mobile-menu.open{display:flex;opacity:1;transform:translateX(0)}
+.mobile-menu a{
+  font-family:'Cinzel Decorative',serif;font-size:1.5rem;
+  color:var(--cream);text-decoration:none;
+  transition:color 0.3s;
+}
+.mobile-menu a:hover{color:var(--gold)}
+.mobile-lang{display:flex;gap:0.5rem;margin-top:1rem}
+
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+#hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;overflow:hidden;
+  padding:6rem 2rem 4rem;
+}
+
+.hero-video-bg{
+  position:absolute;inset:0;overflow:hidden;
+}
+.hero-video-bg::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom, rgba(10,7,5,0.6) 0%, rgba(10,7,5,0.3) 40%, rgba(10,7,5,0.7) 100%);
+}
+
+/* Animated kebab illustration */
+.hero-bg-art{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.hero-plate{
+  font-size:min(60vw,500px);
+  animation:plateFloat 6s ease-in-out infinite;
+  opacity:0.06;
+  user-select:none;
+  pointer-events:none;
+  filter:sepia(1) saturate(3) hue-rotate(-15deg);
+}
+@keyframes plateFloat{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-20px) scale(1.02)}
+}
+
+/* Flame particles */
+.flame-container{
+  position:absolute;bottom:0;left:0;right:0;height:35%;
+  pointer-events:none;overflow:hidden;
+}
+.flame{
+  position:absolute;bottom:0;
+  width:var(--w,30px);
+  height:var(--h,60px);
+  background:linear-gradient(to top, var(--fire), var(--ember) 40%, var(--gold-light) 70%, transparent);
+  border-radius:50% 50% 20% 20%;
+  animation:flameAnim var(--dur,2s) var(--delay,0s) ease-in-out infinite alternate;
+  opacity:0.6;
+  filter:blur(4px);
+  left:var(--left,50%);
+}
+@keyframes flameAnim{
+  0%{transform:scaleY(0.8) scaleX(1.1) translateY(5px);opacity:0.4}
+  100%{transform:scaleY(1.2) scaleX(0.9) translateY(-5px);opacity:0.8}
+}
+
+.hero-content{
+  position:relative;z-index:2;
+  max-width:800px;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  color:var(--gold);font-size:0.8rem;letter-spacing:0.3em;
+  text-transform:uppercase;margin-bottom:1.5rem;
+  animation:fadeInDown 0.8s 0.3s both;
+}
+.hero-eyebrow::before,.hero-eyebrow::after{
+  content:'';display:block;width:30px;height:1px;background:var(--gold);
+}
+@keyframes fadeInDown{
+  from{opacity:0;transform:translateY(-20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.hero-title{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(2.5rem,8vw,6rem);
+  line-height:1.1;
+  background:linear-gradient(135deg, var(--cream) 0%, var(--gold-light) 50%, var(--cream) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:fadeInUp 0.9s 0.5s both;
+  margin-bottom:0.5rem;
+}
+.hero-subtitle{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(1rem,3vw,2rem);
+  color:var(--gold);
+  letter-spacing:0.2em;
+  animation:fadeInUp 0.9s 0.7s both;
+  margin-bottom:1.5rem;
+}
+.hero-desc{
+  font-size:clamp(0.95rem,2vw,1.15rem);
+  color:var(--text);line-height:1.8;
+  max-width:500px;margin:0 auto 2.5rem;
+  animation:fadeInUp 0.9s 0.9s both;
+}
+@keyframes fadeInUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.hero-btns{
+  display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
+  animation:fadeInUp 0.9s 1.1s both;
+}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:linear-gradient(135deg,var(--gold-dark),var(--gold));
+  color:var(--dark);padding:0.9rem 2rem;
+  border-radius:4px;text-decoration:none;font-weight:600;
+  font-size:0.9rem;letter-spacing:0.05em;
+  transition:all 0.3s;border:none;cursor:pointer;
+  font-family:'Barlow',sans-serif;
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(200,147,58,0.4)}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  border:1px solid rgba(200,147,58,0.6);
+  color:var(--gold);padding:0.9rem 2rem;
+  border-radius:4px;text-decoration:none;font-weight:500;
+  font-size:0.9rem;letter-spacing:0.05em;
+  transition:all 0.3s;background:rgba(200,147,58,0.05);
+  cursor:pointer;font-family:'Barlow',sans-serif;
+}
+.btn-outline:hover{background:rgba(200,147,58,0.15);transform:translateY(-3px)}
+
+.hero-scroll{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:0.5rem;
+  color:var(--text-dim);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;
+  animation:fadeIn 2s 1.5s both;
+}
+.scroll-line{
+  width:1px;height:40px;background:linear-gradient(to bottom,var(--gold),transparent);
+  animation:scrollLine 2s ease-in-out infinite;
+}
+@keyframes scrollLine{
+  0%{transform:scaleY(0);transform-origin:top}
+  50%{transform:scaleY(1);transform-origin:top}
+  51%{transform-origin:bottom}
+  100%{transform:scaleY(0);transform-origin:bottom}
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ═══════════════════════════════════════
+   SECTION GLOBALS
+═══════════════════════════════════════ */
+section{position:relative;z-index:1;padding:6rem 2rem}
+.section-label{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  color:var(--gold);font-size:0.75rem;letter-spacing:0.35em;text-transform:uppercase;
+  margin-bottom:1rem;
+}
+.section-label::before,.section-label::after{
+  content:'';display:block;width:25px;height:1px;background:currentColor;
+}
+.section-title{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(1.8rem,4vw,3rem);
+  color:var(--cream);
+  margin-bottom:1rem;line-height:1.2;
+}
+.section-divider{
+  width:60px;height:2px;
+  background:linear-gradient(90deg,var(--gold),transparent);
+  margin:1.5rem 0;
+}
+.section-text{
+  color:var(--text);line-height:1.9;font-size:0.95rem;max-width:600px;
+}
+.container{max-width:1200px;margin:0 auto}
+
+/* Reveal animation */
+.reveal{
+  opacity:0;transform:translateY(40px);
+  transition:opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ═══════════════════════════════════════
+   STATS BAR
+═══════════════════════════════════════ */
+.stats-bar{
+  background:rgba(200,147,58,0.07);
+  border-top:1px solid rgba(200,147,58,0.15);
+  border-bottom:1px solid rgba(200,147,58,0.15);
+  padding:2.5rem 2rem;
+}
+.stats-grid{
+  max-width:900px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:2rem;text-align:center;
+}
+.stat-num{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(2rem,5vw,3rem);
+  color:var(--gold);
+  display:block;line-height:1;
+}
+.stat-label{
+  color:var(--text-dim);font-size:0.75rem;
+  letter-spacing:0.15em;text-transform:uppercase;
+  margin-top:0.4rem;
+}
+
+/* ═══════════════════════════════════════
+   ADVANTAGES
+═══════════════════════════════════════ */
+#advantages{background:linear-gradient(135deg,var(--dark2) 0%,var(--dark) 100%)}
+.adv-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1.5rem;margin-top:3rem;
+}
+.adv-card{
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(200,147,58,0.12);
+  border-radius:8px;padding:2rem;
+  transition:all 0.4s;
+  position:relative;overflow:hidden;
+}
+.adv-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(200,147,58,0.08),transparent);
+  opacity:0;transition:opacity 0.4s;
+}
+.adv-card:hover{transform:translateY(-6px);border-color:rgba(200,147,58,0.4)}
+.adv-card:hover::before{opacity:1}
+.adv-icon{
+  font-size:2.5rem;margin-bottom:1.2rem;display:block;
+  filter:drop-shadow(0 0 10px rgba(200,147,58,0.5));
+}
+.adv-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.2rem;color:var(--cream);
+  margin-bottom:0.6rem;
+}
+.adv-text{color:var(--text-dim);font-size:0.88rem;line-height:1.7}
+
+/* ═══════════════════════════════════════
+   SERVICES
+═══════════════════════════════════════ */
+#services{
+  background:var(--dark3);
+}
+.services-layout{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:center;margin-top:3rem;
+}
+.services-list{display:flex;flex-direction:column;gap:1rem}
+.service-item{
+  display:flex;align-items:flex-start;gap:1rem;
+  padding:1.2rem;
+  border-radius:8px;
+  transition:background 0.3s;cursor:pointer;
+  border:1px solid transparent;
+}
+.service-item:hover,.service-item.active{
+  background:rgba(200,147,58,0.07);
+  border-color:rgba(200,147,58,0.2);
+}
+.service-num{
+  font-family:'Cinzel Decorative',serif;
+  font-size:1.5rem;color:var(--gold);opacity:0.4;
+  min-width:2.5rem;line-height:1;
+}
+.service-content{}
+.service-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem;color:var(--cream);margin-bottom:0.3rem;
+}
+.service-desc{color:var(--text-dim);font-size:0.85rem;line-height:1.6}
+
+.services-visual{
+  position:relative;
+  background:linear-gradient(135deg,var(--dark2),var(--dark3));
+  border-radius:16px;overflow:hidden;
+  aspect-ratio:1/1;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(200,147,58,0.15);
+}
+.services-emoji{font-size:8rem;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.services-visual-glow{
+  position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 50%, rgba(200,147,58,0.15), transparent 70%);
+}
+
+/* ═══════════════════════════════════════
+   MENU / ASSORTMENT
+═══════════════════════════════════════ */
+#menu{background:linear-gradient(180deg,var(--dark) 0%,var(--dark2) 100%)}
+.menu-tabs{
+  display:flex;gap:0.5rem;flex-wrap:wrap;
+  margin-bottom:2.5rem;margin-top:2rem;
+}
+.menu-tab{
+  background:none;border:1px solid rgba(200,147,58,0.2);
+  color:var(--text-dim);padding:0.5rem 1.2rem;
+  border-radius:30px;cursor:pointer;font-size:0.82rem;
+  letter-spacing:0.08em;text-transform:uppercase;
+  transition:all 0.3s;font-family:'Barlow',sans-serif;
+}
+.menu-tab.active,.menu-tab:hover{
+  background:var(--gold);color:var(--dark);
+  border-color:var(--gold);font-weight:600;
+}
+.menu-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:1.5rem;
+}
+.menu-card{
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(200,147,58,0.1);
+  border-radius:12px;overflow:hidden;
+  transition:all 0.4s;
+  display:none;
+}
+.menu-card.show{display:block}
+.menu-card:hover{transform:translateY(-5px);border-color:rgba(200,147,58,0.35);box-shadow:0 15px 40px rgba(0,0,0,0.4)}
+.menu-card-top{
+  height:160px;display:flex;align-items:center;justify-content:center;
+  font-size:4.5rem;
+  background:linear-gradient(135deg,var(--dark3),var(--dark2));
+  position:relative;overflow:hidden;
+}
+.menu-card-top::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 50%, rgba(200,147,58,0.1), transparent);
+}
+.menu-card-body{padding:1.2rem}
+.menu-card-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.05rem;color:var(--cream);margin-bottom:0.3rem;
+}
+.menu-card-desc{color:var(--text-dim);font-size:0.82rem;line-height:1.6;margin-bottom:0.8rem}
+.menu-card-price{
+  font-family:'Cinzel Decorative',serif;
+  color:var(--gold);font-size:1rem;
+}
+
+/* ═══════════════════════════════════════
+   BOOKING / RESERVATION
+═══════════════════════════════════════ */
+#booking{
+  background:var(--dark3);
+}
+.booking-layout{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:start;margin-top:3rem;
+}
+.booking-info{}
+.booking-info-item{
+  display:flex;gap:1rem;padding:1.2rem 0;
+  border-bottom:1px solid rgba(200,147,58,0.1);
+}
+.booking-info-item:last-child{border-bottom:none}
+.bi-icon{font-size:1.5rem;flex-shrink:0}
+.bi-label{color:var(--text-dim);font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase}
+.bi-value{color:var(--cream);font-size:0.95rem;margin-top:0.2rem}
+
+.booking-form{
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(200,147,58,0.15);
+  border-radius:12px;padding:2rem;
+}
+.form-title{
+  font-family:'Cinzel Decorative',serif;
+  font-size:1.3rem;color:var(--cream);
+  margin-bottom:0.5rem;
+}
+.form-subtitle{color:var(--text-dim);font-size:0.85rem;margin-bottom:1.5rem}
+.form-group{margin-bottom:1rem}
+.form-group label{
+  display:block;color:var(--text-dim);
+  font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;
+  margin-bottom:0.4rem;
+}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;background:rgba(255,255,255,0.04);
+  border:1px solid rgba(200,147,58,0.15);
+  color:var(--cream);padding:0.75rem 1rem;
+  border-radius:6px;font-family:'Barlow',sans-serif;
+  font-size:0.9rem;transition:border-color 0.3s;outline:none;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+  border-color:var(--gold);
+}
+.form-group select option{background:var(--dark3);color:var(--cream)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem}
+.form-success{
+  display:none;text-align:center;padding:2rem;
+  color:var(--gold);
+}
+.form-success-icon{font-size:3rem;margin-bottom:1rem}
+.form-success p{color:var(--text);font-size:0.9rem}
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer{
+  background:var(--dark);
+  border-top:1px solid rgba(200,147,58,0.15);
+  padding:3rem 2rem 1.5rem;
+  text-align:center;
+}
+.footer-logo{
+  font-family:'Cinzel Decorative',serif;
+  font-size:1.5rem;color:var(--gold);
+  margin-bottom:0.5rem;
+}
+.footer-tagline{color:var(--text-dim);font-size:0.85rem;margin-bottom:2rem}
+.footer-links{
+  display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;
+  margin-bottom:2rem;
+}
+.footer-links a{color:var(--text-dim);text-decoration:none;font-size:0.85rem;transition:color 0.3s}
+.footer-links a:hover{color:var(--gold)}
+.footer-copy{color:var(--text-dim);font-size:0.75rem;letter-spacing:0.05em}
+.footer-divider{
+  width:60px;height:1px;background:rgba(200,147,58,0.3);
+  margin:2rem auto;
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media(max-width:900px){
+  .services-layout,.booking-layout{grid-template-columns:1fr}
+  .services-visual{aspect-ratio:2/1}
+  .nav-links,.lang-switcher{display:none}
+  .hamburger{display:flex}
+  .nav-cta{display:none}
+}
+@media(max-width:600px){
+  nav{padding:1rem 1.2rem}
+  section{padding:4rem 1.2rem}
+  .hero-btns{flex-direction:column;align-items:center}
+  .btn-primary,.btn-outline{width:100%;justify-content:center}
+  .form-row{grid-template-columns:1fr}
+  .adv-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-particles" id="particles"></div>
+  <div class="loader-fire"></div>
+  <div class="loader-logo">
+    <span class="loader-crescent">☽</span>
+    <div style="margin-top:1rem">
+      <span class="loader-title-line"><span class="loader-title-text l1">Istanbul</span></span>
+      <span class="loader-title-line"><span class="loader-title-text l2">Kebab House</span></span>
+    </div>
+  </div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- BACKGROUND -->
+<div class="bg-ambient">
+  <div class="bg-pattern"></div>
+  <div class="bg-glow g1"></div>
+  <div class="bg-glow g2"></div>
+  <div class="bg-glow g3"></div>
+</div>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">☽ <span data-i18n="nav-logo">Istanbul Kebab House</span></a>
+  <ul class="nav-links">
+    <li><a href="#advantages" data-i18n="nav-adv">Výhody</a></li>
+    <li><a href="#services" data-i18n="nav-serv">Služby</a></li>
+    <li><a href="#menu" data-i18n="nav-menu">Menu</a></li>
+    <li><a href="#booking" class="nav-cta" data-i18n="nav-book">Rezervace</a></li>
+  </ul>
+  <div class="lang-switcher" id="langDesktop">
+    <button class="lang-btn active" onclick="setLang('cs')">CS</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('de')">DE</button>
+    <button class="lang-btn" onclick="setLang('ru')">RU</button>
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#advantages" onclick="toggleMenu()" data-i18n="nav-adv">Výhody</a>
+  <a href="#services" onclick="toggleMenu()" data-i18n="nav-serv">Služby</a>
+  <a href="#menu" onclick="toggleMenu()" data-i18n="nav-menu">Menu</a>
+  <a href="#booking" onclick="toggleMenu()" data-i18n="nav-book">Rezervace</a>
+  <div class="mobile-lang">
+    <button class="lang-btn active" onclick="setLang('cs');toggleMenu()">CS</button>
+    <button class="lang-btn" onclick="setLang('en');toggleMenu()">EN</button>
+    <button class="lang-btn" onclick="setLang('de');toggleMenu()">DE</button>
+    <button class="lang-btn" onclick="setLang('ru');toggleMenu()">RU</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-art">
+    <div class="hero-plate">🥙</div>
+  </div>
+  <div class="flame-container" id="flames"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow" data-i18n="hero-eyebrow">Cheb · Svobody 75/32</div>
+    <h1 class="hero-title" data-i18n="hero-title">Istanbul<br>Kebab House</h1>
+    <div class="hero-subtitle" data-i18n="hero-sub">Authentic Turkish Kitchen</div>
+    <p class="hero-desc" data-i18n="hero-desc">Pravá turecká kuchyně v srdci Chebu. Čerstvé ingredience, autentické recepty, nezapomenutelná chuť – každý den.</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-primary" data-i18n="hero-btn1">🗓 Rezervovat stůl</a>
+      <a href="#menu" class="btn-outline" data-i18n="hero-btn2">📋 Prohlédnout menu</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span data-i18n="scroll">Scroll</span>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-grid">
+    <div class="reveal">
+      <span class="stat-num">4.4★</span>
+      <div class="stat-label" data-i18n="stat1">Google hodnocení</div>
+    </div>
+    <div class="reveal">
+      <span class="stat-num">1000+</span>
+      <div class="stat-label" data-i18n="stat2">Spokojených zákazníků</div>
+    </div>
+    <div class="reveal">
+      <span class="stat-num">12+</span>
+      <div class="stat-label" data-i18n="stat3">Let zkušeností</div>
+    </div>
+    <div class="reveal">
+      <span class="stat-num">20+</span>
+      <div class="stat-label" data-i18n="stat4">Pokrmů v menu</div>
+    </div>
+  </div>
+</div>
+
+<!-- ADVANTAGES -->
+<section id="advantages">
+  <div class="container">
+    <div style="text-align:center" class="reveal">
+      <div class="section-label" data-i18n="adv-label">Proč si vybrat nás</div>
+      <h2 class="section-title" data-i18n="adv-title">Naše výhody</h2>
+      <div class="section-divider" style="margin:1.5rem auto"></div>
+      <p class="section-text" style="margin:0 auto;text-align:center" data-i18n="adv-text">Kombinujeme tradiční turecké recepty s čerstvými lokálními surovinami pro nezapomenutelný zážitek.</p>
+    </div>
+    <div class="adv-grid">
+      <div class="adv-card reveal">
+        <span class="adv-icon">🔥</span>
+        <div class="adv-title" data-i18n="adv1-t">Grillováno na živém ohni</div>
+        <div class="adv-text" data-i18n="adv1-d">Maso grilujeme na autentickém vertikálním grilu pro dokonalou chuť a texturu.</div>
+      </div>
+      <div class="adv-card reveal">
+        <span class="adv-icon">🌿</span>
+        <div class="adv-title" data-i18n="adv2-t">Čerstvé ingredience denně</div>
+        <div class="adv-text" data-i18n="adv2-d">Každý den přivážíme čerstvou zeleninu a maso od prověřených dodavatelů.</div>
+      </div>
+      <div class="adv-card reveal">
+        <span class="adv-icon">⚡</span>
+        <div class="adv-title" data-i18n="adv3-t">Rychlá obsluha</div>
+        <div class="adv-text" data-i18n="adv3-d">Váš kebab bude připraven do několika minut. Ideální na oběd i večeři.</div>
+      </div>
+      <div class="adv-card reveal">
+        <span class="adv-icon">🛵</span>
+        <div class="adv-title" data-i18n="adv4-t">Rozvoz & online objednávky</div>
+        <div class="adv-text" data-i18n="adv4-d">Objednejte přes Wolt nebo Foodora – doručíme přímo k vašim dveřím.</div>
+      </div>
+      <div class="adv-card reveal">
+        <span class="adv-icon">🏅</span>
+        <div class="adv-title" data-i18n="adv5-t">Autentická turecká kuchyně</div>
+        <div class="adv-text" data-i18n="adv5-d">Recepty přivezené přímo z Istanbulu, připravované s vášní a tradicí.</div>
+      </div>
+      <div class="adv-card reveal">
+        <span class="adv-icon">💚</span>
+        <div class="adv-title" data-i18n="adv6-t">Vegetariánské možnosti</div>
+        <div class="adv-text" data-i18n="adv6-d">Nabízíme i vegetariánské varianty pro všechny chutě a stravovací potřeby.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="services-layout">
+      <div class="reveal">
+        <div class="section-label" data-i18n="serv-label">Co nabízíme</div>
+        <h2 class="section-title" data-i18n="serv-title">Naše služby</h2>
+        <div class="section-divider"></div>
+        <div class="services-list">
+          <div class="service-item active" onclick="selectService(this,'🥙')">
+            <span class="service-num">01</span>
+            <div class="service-content">
+              <div class="service-name" data-i18n="s1-t">Kebab & Dürüm</div>
+              <div class="service-desc" data-i18n="s1-d">Klasický turecký kebab a dürüm s čerstvou zeleninou, omáčkami a grilovaným masem.</div>
+            </div>
+          </div>
+          <div class="service-item" onclick="selectService(this,'🍗')">
+            <span class="service-num">02</span>
+            <div class="service-content">
+              <div class="service-name" data-i18n="s2-t">Doner & Box</div>
+              <div class="service-desc" data-i18n="s2-d">Vydatné donerové boxy s přílohou rýže nebo hranolků – sytá a chutná volba.</div>
+            </div>
+          </div>
+          <div class="service-item" onclick="selectService(this,'🥗')">
+            <span class="service-num">03</span>
+            <div class="service-content">
+              <div class="service-name" data-i18n="s3-t">Saláty & přílohy</div>
+              <div class="service-desc" data-i18n="s3-d">Čerstvé saláty, hummus a přílohy pro lehčí variantu nebo jako doplněk k hlavnímu jídlu.</div>
+            </div>
+          </div>
+          <div class="service-item" onclick="selectService(this,'📦')">
+            <span class="service-num">04</span>
+            <div class="service-content">
+              <div class="service-name" data-i18n="s4-t">Catering & Party Box</div>
+              <div class="service-desc" data-i18n="s4-d">Zajistíme občerstvení pro vaši akci, narozeniny nebo firemní event.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="services-visual reveal" id="serviceVisual">
+        <div class="services-visual-glow"></div>
+        <span class="services-emoji" id="serviceEmoji">🥙</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <div class="section-label" data-i18n="menu-label">Naše nabídka</div>
+      <h2 class="section-title" data-i18n="menu-title">Jídelní lístek</h2>
+      <div class="section-divider" style="margin:1.5rem auto"></div>
+    </div>
+    <div class="menu-tabs reveal">
+      <button class="menu-tab active" onclick="filterMenu('all',this)" data-i18n="tab-all">Vše</button>
+      <button class="menu-tab" onclick="filterMenu('kebab',this)" data-i18n="tab-kebab">Kebab</button>
+      <button class="menu-tab" onclick="filterMenu('durum',this)" data-i18n="tab-durum">Dürüm</button>
+      <button class="menu-tab" onclick="filterMenu('box',this)" data-i18n="tab-box">Box</button>
+      <button class="menu-tab" onclick="filterMenu('extra',this)" data-i18n="tab-extra">Přílohy</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <div class="section-label" data-i18n="book-label">Rezervace</div>
+      <h2 class="section-title" data-i18n="book-title">Zarezervujte stůl</h2>
+      <div class="section-divider" style="margin:1.5rem auto"></div>
+    </div>
+    <div class="booking-layout">
+      <div class="booking-info reveal">
+        <div class="booking-info-item">
+          <span class="bi-icon">📍</span>
+          <div>
+            <div class="bi-label" data-i18n="bi-addr">Adresa</div>
+            <div class="bi-value">Svobody 75/32, 350 02 Cheb</div>
+          </div>
+        </div>
+        <div class="booking-info-item">
+          <span class="bi-icon">📞</span>
+          <div>
+            <div class="bi-label" data-i18n="bi-phone">Telefon</div>
+            <div class="bi-value"><a href="tel:+420777714463" style="color:var(--gold);text-decoration:none">+420 777 714 463</a></div>
+          </div>
+        </div>
+        <div class="booking-info-item">
+          <span class="bi-icon">🕐</span>
+          <div>
+            <div class="bi-label" data-i18n="bi-hours">Otevírací doba</div>
+            <div class="bi-value" data-i18n="hours-val">Po–Čt: 10:00–21:00<br>Pá–So: 10:00–22:00<br>Ne: 12:00–20:00</div>
+          </div>
+        </div>
+        <div class="booking-info-item">
+          <span class="bi-icon">🛵</span>
+          <div>
+            <div class="bi-label" data-i18n="bi-delivery">Rozvoz</div>
+            <div class="bi-value">Wolt · Foodora</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="booking-form reveal">
+        <div id="formContainer">
+          <div class="form-title" data-i18n="form-title">Rezervujte online</div>
+          <div class="form-subtitle" data-i18n="form-sub">Vyplňte formulář a my vám potvrdíme rezervaci</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label data-i18n="f-name">Jméno</label>
+              <input type="text" id="fName" placeholder="Vaše jméno">
+            </div>
+            <div class="form-group">
+              <label data-i18n="f-phone">Telefon</label>
+              <input type="tel" id="fPhone" placeholder="+420 ...">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label data-i18n="f-date">Datum</label>
+              <input type="date" id="fDate">
+            </div>
+            <div class="form-group">
+              <label data-i18n="f-time">Čas</label>
+              <input type="time" id="fTime" min="10:00" max="22:00">
+            </div>
+          </div>
+          <div class="form-group">
+            <label data-i18n="f-guests">Počet hostů</label>
+            <select id="fGuests">
+              <option value="1">1 osoba</option>
+              <option value="2" selected>2 osoby</option>
+              <option value="3">3 osoby</option>
+              <option value="4">4 osoby</option>
+              <option value="5">5 osob</option>
+              <option value="6+">6+ osob</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label data-i18n="f-note">Poznámka (volitelné)</label>
+            <textarea id="fNote" rows="2" placeholder="Alergie, přání..."></textarea>
+          </div>
+          <button class="btn-primary" style="width:100%;justify-content:center" onclick="submitForm()" data-i18n="f-submit">🗓 Potvrdit rezervaci</button>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <div class="form-success-icon">✅</div>
+          <div class="form-title" data-i18n="fs-title">Rezervace přijata!</div>
+          <p data-i18n="fs-desc">Brzy vás kontaktujeme pro potvrzení. Těšíme se na vás!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">☽ Istanbul Kebab House</div>
+  <div class="footer-tagline" data-i18n="footer-tag">Autentická turecká kuchyně · Cheb</div>
+  <div class="footer-links">
+    <a href="#advantages" data-i18n="nav-adv">Výhody</a>
+    <a href="#services" data-i18n="nav-serv">Služby</a>
+    <a href="#menu" data-i18n="nav-menu">Menu</a>
+    <a href="#booking" data-i18n="nav-book">Rezervace</a>
+    <a href="tel:+420777714463">+420 777 714 463</a>
+  </div>
+  <div class="footer-divider"></div>
+  <div class="footer-copy">© 2025 Istanbul Kebab House Cheb · Svobody 75/32</div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════
+   TRANSLATIONS
+═══════════════════════════════════════ */
+const T = {
+  cs:{
+    'nav-logo':'Istanbul Kebab House','nav-adv':'Výhody','nav-serv':'Služby',
+    'nav-menu':'Menu','nav-book':'Rezervace',
+    'hero-eyebrow':'Cheb · Svobody 75/32','hero-title':'Istanbul\nKebab House',
+    'hero-sub':'Autentická turecká kuchyně',
+    'hero-desc':'Pravá turecká kuchyně v srdci Chebu. Čerstvé ingredience, autentické recepty, nezapomenutelná chuť – každý den.',
+    'hero-btn1':'🗓 Rezervovat stůl','hero-btn2':'📋 Prohlédnout menu',
+    'scroll':'Scroll',
+    'stat1':'Google hodnocení','stat2':'Spokojených zákazníků','stat3':'Let zkušeností','stat4':'Pokrmů v menu',
+    'adv-label':'Proč si vybrat nás','adv-title':'Naše výhody',
+    'adv-text':'Kombinujeme tradiční turecké recepty s čerstvými lokálními surovinami pro nezapomenutelný zážitek.',
+    'adv1-t':'Grillováno na živém ohni','adv1-d':'Maso grilujeme na autentickém vertikálním grilu pro dokonalou chuť.',
+    'adv2-t':'Čerstvé ingredience denně','adv2-d':'Každý den čerstvá zelenina a maso od prověřených dodavatelů.',
+    'adv3-t':'Rychlá obsluha','adv3-d':'Váš kebab bude připraven do několika minut. Ideální na oběd i večeři.',
+    'adv4-t':'Rozvoz & online objednávky','adv4-d':'Objednejte přes Wolt nebo Foodora – doručíme přímo k vám.',
+    'adv5-t':'Autentická turecká kuchyně','adv5-d':'Recepty přivezené přímo z Istanbulu, připravované s vášní.',
+    'adv6-t':'Vegetariánské možnosti','adv6-d':'Nabízíme i vegetariánské varianty pro všechny chutě.',
+    'serv-label':'Co nabízíme','serv-title':'Naše služby',
+    's1-t':'Kebab & Dürüm','s1-d':'Klasický turecký kebab a dürüm s čerstvou zeleninou a grilovaným masem.',
+    's2-t':'Doner & Box','s2-d':'Vydatné donerové boxy s přílohou rýže nebo hranolků.',
+    's3-t':'Saláty & přílohy','s3-d':'Čerstvé saláty, hummus a přílohy pro lehčí variantu.',
+    's4-t':'Catering & Party Box','s4-d':'Zajistíme občerstvení pro vaši akci nebo firemní event.',
+    'menu-label':'Naše nabídka','menu-title':'Jídelní lístek',
+    'tab-all':'Vše','tab-kebab':'Kebab','tab-durum':'Dürüm','tab-box':'Box','tab-extra':'Přílohy',
+    'book-label':'Rezervace','book-title':'Zarezervujte stůl',
+    'bi-addr':'Adresa','bi-phone':'Telefon','bi-hours':'Otevírací doba',
+    'hours-val':'Po–Čt: 10:00–21:00<br>Pá–So: 10:00–22:00<br>Ne: 12:00–20:00',
+    'bi-delivery':'Rozvoz',
+    'form-title':'Rezervujte online','form-sub':'Vyplňte formulář a my vám potvrdíme rezervaci',
+    'f-name':'Jméno','f-phone':'Telefon','f-date':'Datum','f-time':'Čas',
+    'f-guests':'Počet hostů','f-note':'Poznámka (volitelné)','f-submit':'🗓 Potvrdit rezervaci',
+    'fs-title':'Rezervace přijata!','fs-desc':'Brzy vás kontaktujeme pro potvrzení. Těšíme se na vás!',
+    'footer-tag':'Autentická turecká kuchyně · Cheb',
+  },
+  en:{
+    'nav-logo':'Istanbul Kebab House','nav-adv':'Advantages','nav-serv':'Services',
+    'nav-menu':'Menu','nav-book':'Reservation',
+    'hero-eyebrow':'Cheb · Svobody 75/32','hero-title':'Istanbul\nKebab House',
+    'hero-sub':'Authentic Turkish Kitchen',
+    'hero-desc':'Real Turkish cuisine in the heart of Cheb. Fresh ingredients, authentic recipes, unforgettable taste – every day.',
+    'hero-btn1':'🗓 Book a Table','hero-btn2':'📋 View Menu',
+    'scroll':'Scroll',
+    'stat1':'Google Rating','stat2':'Happy Customers','stat3':'Years of Experience','stat4':'Dishes on Menu',
+    'adv-label':'Why Choose Us','adv-title':'Our Advantages',
+    'adv-text':'We combine traditional Turkish recipes with fresh local ingredients for an unforgettable experience.',
+    'adv1-t':'Grilled on Open Fire','adv1-d':'Meat grilled on authentic vertical grill for perfect taste and texture.',
+    'adv2-t':'Fresh Ingredients Daily','adv2-d':'Every day fresh vegetables and meat from trusted suppliers.',
+    'adv3-t':'Fast Service','adv3-d':'Your kebab will be ready in minutes. Perfect for lunch or dinner.',
+    'adv4-t':'Delivery & Online Orders','adv4-d':'Order via Wolt or Foodora – delivered straight to your door.',
+    'adv5-t':'Authentic Turkish Cuisine','adv5-d':'Recipes brought from Istanbul, prepared with passion and tradition.',
+    'adv6-t':'Vegetarian Options','adv6-d':'We also offer vegetarian variants for all tastes and dietary needs.',
+    'serv-label':'What We Offer','serv-title':'Our Services',
+    's1-t':'Kebab & Dürüm','s1-d':'Classic Turkish kebab and dürüm with fresh vegetables and grilled meat.',
+    's2-t':'Doner & Box','s2-d':'Hearty doner boxes with rice or fries as a filling satisfying choice.',
+    's3-t':'Salads & Sides','s3-d':'Fresh salads, hummus and sides for a lighter option.',
+    's4-t':'Catering & Party Box','s4-d':'We provide catering for your event, birthday or corporate function.',
+    'menu-label':'Our Selection','menu-title':'Menu',
+    'tab-all':'All','tab-kebab':'Kebab','tab-durum':'Dürüm','tab-box':'Box','tab-extra':'Sides',
+    'book-label':'Reservation','book-title':'Book a Table',
+    'bi-addr':'Address','bi-phone':'Phone','bi-hours':'Opening Hours',
+    'hours-val':'Mon–Thu: 10:00–21:00<br>Fri–Sat: 10:00–22:00<br>Sun: 12:00–20:00',
+    'bi-delivery':'Delivery',
+    'form-title':'Book Online','form-sub':'Fill in the form and we will confirm your reservation',
+    'f-name':'Name','f-phone':'Phone','f-date':'Date','f-time':'Time',
+    'f-guests':'Number of Guests','f-note':'Note (optional)','f-submit':'🗓 Confirm Reservation',
+    'fs-title':'Reservation Received!','fs-desc':'We will contact you shortly to confirm. See you soon!',
+    'footer-tag':'Authentic Turkish Cuisine · Cheb',
+  },
+  de:{
+    'nav-logo':'Istanbul Kebab House','nav-adv':'Vorteile','nav-serv':'Leistungen',
+    'nav-menu':'Speisekarte','nav-book':'Reservierung',
+    'hero-eyebrow':'Cheb · Svobody 75/32','hero-title':'Istanbul\nKebab House',
+    'hero-sub':'Authentische Türkische Küche',
+    'hero-desc':'Echte türkische Küche im Herzen von Cheb. Frische Zutaten, authentische Rezepte, unvergesslicher Geschmack – jeden Tag.',
+    'hero-btn1':'🗓 Tisch reservieren','hero-btn2':'📋 Speisekarte ansehen',
+    'scroll':'Scroll',
+    'stat1':'Google Bewertung','stat2':'Zufriedene Kunden','stat3':'Jahre Erfahrung','stat4':'Gerichte im Menü',
+    'adv-label':'Warum wir','adv-title':'Unsere Vorteile',
+    'adv-text':'Wir kombinieren traditionelle türkische Rezepte mit frischen lokalen Zutaten.',
+    'adv1-t':'Am offenen Feuer gegrillt','adv1-d':'Fleisch auf dem authentischen Vertikalgrill für perfekten Geschmack.',
+    'adv2-t':'Täglich frische Zutaten','adv2-d':'Jeden Tag frisches Gemüse und Fleisch von geprüften Lieferanten.',
+    'adv3-t':'Schneller Service','adv3-d':'Ihr Kebab ist in wenigen Minuten fertig. Ideal für Mittag und Abend.',
+    'adv4-t':'Lieferung & Online-Bestellung','adv4-d':'Bestellen Sie über Wolt oder Foodora – direkt zu Ihrer Tür.',
+    'adv5-t':'Authentische türkische Küche','adv5-d':'Rezepte aus Istanbul, zubereitet mit Leidenschaft und Tradition.',
+    'adv6-t':'Vegetarische Optionen','adv6-d':'Wir bieten auch vegetarische Varianten für alle Geschmäcker.',
+    'serv-label':'Was wir anbieten','serv-title':'Unsere Leistungen',
+    's1-t':'Kebab & Dürüm','s1-d':'Klassischer türkischer Kebab und Dürüm mit frischem Gemüse.',
+    's2-t':'Döner & Box','s2-d':'Herzhafte Döner-Boxen mit Reis oder Pommes als sättigende Wahl.',
+    's3-t':'Salate & Beilagen','s3-d':'Frische Salate, Hummus und Beilagen für eine leichtere Variante.',
+    's4-t':'Catering & Party Box','s4-d':'Wir sorgen für die Verpflegung bei Ihrem Event oder Firmenfest.',
+    'menu-label':'Unser Angebot','menu-title':'Speisekarte',
+    'tab-all':'Alle','tab-kebab':'Kebab','tab-durum':'Dürüm','tab-box':'Box','tab-extra':'Beilagen',
+    'book-label':'Reservierung','book-title':'Tisch reservieren',
+    'bi-addr':'Adresse','bi-phone':'Telefon','bi-hours':'Öffnungszeiten',
+    'hours-val':'Mo–Do: 10:00–21:00<br>Fr–Sa: 10:00–22:00<br>So: 12:00–20:00',
+    'bi-delivery':'Lieferung',
+    'form-title':'Online reservieren','form-sub':'Füllen Sie das Formular aus und wir bestätigen Ihre Reservierung',
+    'f-name':'Name','f-phone':'Telefon','f-date':'Datum','f-time':'Uhrzeit',
+    'f-guests':'Anzahl der Gäste','f-note':'Anmerkung (optional)','f-submit':'🗓 Reservierung bestätigen',
+    'fs-title':'Reservierung erhalten!','fs-desc':'Wir kontaktieren Sie zur Bestätigung. Bis bald!',
+    'footer-tag':'Authentische Türkische Küche · Cheb',
+  },
+  ru:{
+    'nav-logo':'Istanbul Kebab House','nav-adv':'Преимущества','nav-serv':'Услуги',
+    'nav-menu':'Меню','nav-book':'Бронирование',
+    'hero-eyebrow':'Хеб · Svobody 75/32','hero-title':'Istanbul\nKebab House',
+    'hero-sub':'Настоящая турецкая кухня',
+    'hero-desc':'Настоящая турецкая кухня в центре Хеба. Свежие ингредиенты, аутентичные рецепты, незабываемый вкус – каждый день.',
+    'hero-btn1':'🗓 Забронировать стол','hero-btn2':'📋 Посмотреть меню',
+    'scroll':'Вниз',
+    'stat1':'Рейтинг Google','stat2':'Довольных клиентов','stat3':'Лет опыта','stat4':'Блюд в меню',
+    'adv-label':'Почему мы','adv-title':'Наши преимущества',
+    'adv-text':'Мы сочетаем традиционные турецкие рецепты со свежими местными ингредиентами.',
+    'adv1-t':'Гриль на живом огне','adv1-d':'Мясо готовим на аутентичном вертикальном гриле для идеального вкуса.',
+    'adv2-t':'Свежие ингредиенты каждый день','adv2-d':'Ежедневно свежие овощи и мясо от проверенных поставщиков.',
+    'adv3-t':'Быстрое обслуживание','adv3-d':'Ваш кебаб будет готов за несколько минут. Идеально на обед и ужин.',
+    'adv4-t':'Доставка и онлайн-заказы','adv4-d':'Заказывайте через Wolt или Foodora – доставим прямо к вам.',
+    'adv5-t':'Аутентичная турецкая кухня','adv5-d':'Рецепты из Стамбула, приготовленные со страстью и традицией.',
+    'adv6-t':'Вегетарианские варианты','adv6-d':'Предлагаем вегетарианские блюда для всех вкусов и потребностей.',
+    'serv-label':'Что мы предлагаем','serv-title':'Наши услуги',
+    's1-t':'Кебаб & Дюрюм','s1-d':'Классический турецкий кебаб и дюрюм со свежими овощами и мясом.',
+    's2-t':'Донер & Бокс','s2-d':'Сытные донер-боксы с рисом или картофелем фри.',
+    's3-t':'Салаты & гарниры','s3-d':'Свежие салаты, хумус и гарниры для более лёгкого варианта.',
+    's4-t':'Кейтеринг & Пати-бокс','s4-d':'Организуем питание для вашего мероприятия или корпоратива.',
+    'menu-label':'Наше предложение','menu-title':'Меню',
+    'tab-all':'Все','tab-kebab':'Кебаб','tab-durum':'Дюрюм','tab-box':'Бокс','tab-extra':'Гарниры',
+    'book-label':'Бронирование','book-title':'Забронировать стол',
+    'bi-addr':'Адрес','bi-phone':'Телефон','bi-hours':'Часы работы',
+    'hours-val':'Пн–Чт: 10:00–21:00<br>Пт–Сб: 10:00–22:00<br>Вс: 12:00–20:00',
+    'bi-delivery':'Доставка',
+    'form-title':'Онлайн-бронирование','form-sub':'Заполните форму, и мы подтвердим вашу резервацию',
+    'f-name':'Имя','f-phone':'Телефон','f-date':'Дата','f-time':'Время',
+    'f-guests':'Количество гостей','f-note':'Примечание (необязательно)','f-submit':'🗓 Подтвердить бронирование',
+    'fs-title':'Бронирование принято!','fs-desc':'Мы свяжемся с вами для подтверждения. До встречи!',
+    'footer-tag':'Настоящая турецкая кухня · Хеб',
+  }
+};
+
+let lang = 'cs';
+function setLang(l){
+  lang = l;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(T[l]&&T[l][key]) el.innerHTML = T[l][key].replace(/\n/g,'<br>');
+  });
+  document.querySelectorAll('.lang-btn').forEach(b=>{
+    b.classList.toggle('active', b.textContent===l.toUpperCase());
+  });
+  renderMenu();
+}
+
+/* ═══════════════════════════════════════
+   LOADER
+═══════════════════════════════════════ */
+function createParticles(){
+  const c = document.getElementById('particles');
+  for(let i=0;i<30;i++){
+    const s = document.createElement('span');
+    s.style.cssText = `
+      left:${Math.random()*100}%;
+      --dur:${2+Math.random()*3}s;
+      --delay:${Math.random()*3}s;
+      --drift:${(Math.random()-0.5)*100}px;
+      width:${2+Math.random()*4}px;height:${2+Math.random()*4}px;
+      opacity:${0.3+Math.random()*0.7};
+    `;
+    c.appendChild(s);
+  }
+}
+createParticles();
+
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.getElementById('loader').classList.add('hide');
+    initReveal();
+  },2800);
+});
+
+/* ═══════════════════════════════════════
+   FLAMES
+═══════════════════════════════════════ */
+function createFlames(){
+  const fc = document.getElementById('flames');
+  for(let i=0;i<15;i++){
+    const f = document.createElement('div');
+    f.className='flame';
+    const size = 20+Math.random()*40;
+    f.style.cssText = `
+      --w:${size}px;--h:${size*1.5+Math.random()*30}px;
+      --dur:${1.5+Math.random()*1.5}s;--delay:${Math.random()*2}s;
+      --left:${2+i*(100/15)+Math.random()*5}%;
+    `;
+    fc.appendChild(f);
+  }
+}
+createFlames();
+
+/* ═══════════════════════════════════════
+   NAV SCROLL
+═══════════════════════════════════════ */
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);
+});
+
+function toggleMenu(){
+  const m = document.getElementById('mobileMenu');
+  const h = document.getElementById('hamburger');
+  m.classList.toggle('open');
+  h.classList.toggle('open');
+}
+
+/* ═══════════════════════════════════════
+   REVEAL ON SCROLL
+═══════════════════════════════════════ */
+function initReveal(){
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){
+        setTimeout(()=>e.target.classList.add('visible'),i*80);
+      }
+    });
+  },{threshold:0.1});
+  els.forEach(el=>obs.observe(el));
+}
+
+/* ═══════════════════════════════════════
+   SERVICE SELECTOR
+═══════════════════════════════════════ */
+function selectService(el,emoji){
+  document.querySelectorAll('.service-item').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+  const em = document.getElementById('serviceEmoji');
+  em.style.transform='scale(0)';
+  setTimeout(()=>{em.textContent=emoji;em.style.transform='scale(1)'},200);
+}
+document.getElementById('serviceEmoji').style.transition='transform 0.2s ease';
+
+/* ═══════════════════════════════════════
+   MENU DATA & RENDER
+═══════════════════════════════════════ */
+const menuItems = [
+  {cat:'kebab',emoji:'🥙',
+   name:{cs:'Kebab klasik',en:'Classic Kebab',de:'Klassischer Kebab',ru:'Классический кебаб'},
+   desc:{cs:'Grilované maso, čerstvá zelenina, rajčatová nebo jogurtová omáčka v pita chlebu',en:'Grilled meat, fresh vegetables, tomato or yogurt sauce in pita bread',de:'Gegrilltes Fleisch, frisches Gemüse, Tomaten- oder Joghurtsauce in Pitabrot',ru:'Гриль-мясо, свежие овощи, томатный или йогуртовый соус в пите'},
+   price:'99 Kč'},
+  {cat:'kebab',emoji:'🥩',
+   name:{cs:'Kebab kuřecí',en:'Chicken Kebab',de:'Hähnchen-Kebab',ru:'Куриный кебаб'},
+   desc:{cs:'Šťavnaté marinované kuřecí maso s bylinkami a zeleninou',en:'Juicy marinated chicken with herbs and vegetables',de:'Saftiges mariniertes Hähnchen mit Kräutern und Gemüse',ru:'Сочная маринованная курица с зеленью и овощами'},
+   price:'109 Kč'},
+  {cat:'durum',emoji:'🌯',
+   name:{cs:'Dürüm jehněčí',en:'Lamb Dürüm',de:'Lamm-Dürüm',ru:'Дюрюм из ягнёнка'},
+   desc:{cs:'Jemné jehněčí maso zabalené v tenkém lavašovém chlebu se zeleninou',en:'Tender lamb wrapped in thin lavash bread with vegetables',de:'Zartes Lammfleisch in dünnem Fladenbrot mit Gemüse',ru:'Нежная баранина в тонком лаваше с овощами'},
+   price:'119 Kč'},
+  {cat:'durum',emoji:'🌯',
+   name:{cs:'Dürüm mix',en:'Mix Dürüm',de:'Mix-Dürüm',ru:'Дюрюм-микс'},
+   desc:{cs:'Kombinace hovězího a kuřecího masa s pikantní omáčkou',en:'Combination of beef and chicken with spicy sauce',de:'Kombination aus Rind- und Hähnchenfleisch mit scharfer Sauce',ru:'Сочетание говядины и курицы с острым соусом'},
+   price:'125 Kč'},
+  {cat:'box',emoji:'📦',
+   name:{cs:'Doner Box malý',en:'Small Doner Box',de:'Kleiner Döner-Box',ru:'Маленький донер-бокс'},
+   desc:{cs:'Plátky doner masa s rýží nebo hranolkami a salátem',en:'Slices of doner meat with rice or fries and salad',de:'Dönerfleischscheiben mit Reis oder Pommes und Salat',ru:'Кусочки донера с рисом или картофелем и салатом'},
+   price:'129 Kč'},
+  {cat:'box',emoji:'📦',
+   name:{cs:'Big Box',en:'Big Box',de:'Großer Box',ru:'Большой бокс'},
+   desc:{cs:'Velká porce masa, rýže, hranolky, zelenina, dvě omáčky',en:'Large portion of meat, rice, fries, vegetables, two sauces',de:'Große Portion Fleisch, Reis, Pommes, Gemüse, zwei Soßen',ru:'Большая порция мяса, риса, картофеля, овощей и двух соусов'},
+   price:'169 Kč'},
+  {cat:'extra',emoji:'🥗',
+   name:{cs:'Salát classic',en:'Classic Salad',de:'Klassischer Salat',ru:'Классический салат'},
+   desc:{cs:'Čerstvý mix zeleniny s olivovým olejem a limetou',en:'Fresh vegetable mix with olive oil and lime',de:'Frischer Gemüsemix mit Olivenöl und Limette',ru:'Свежий овощной микс с оливковым маслом и лаймом'},
+   price:'69 Kč'},
+  {cat:'extra',emoji:'🫓',
+   name:{cs:'Pita chléb',en:'Pita Bread',de:'Pitabrot',ru:'Пита'},
+   desc:{cs:'Čerstvě upečený turecký pita chléb',en:'Freshly baked Turkish pita bread',de:'Frisch gebackenes türkisches Pitabrot',ru:'Свежеиспечённый турецкий хлеб пита'},
+   price:'15 Kč'},
+];
+
+let activeFilter='all';
+function filterMenu(cat,btn){
+  activeFilter=cat;
+  document.querySelectorAll('.menu-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMenu();
+}
+function renderMenu(){
+  const grid = document.getElementById('menuGrid');
+  grid.innerHTML='';
+  menuItems.forEach(item=>{
+    if(activeFilter!=='all'&&item.cat!==activeFilter)return;
+    const div = document.createElement('div');
+    div.className='menu-card show';
+    div.innerHTML=`
+      <div class="menu-card-top">${item.emoji}</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">${item.name[lang]||item.name.cs}</div>
+        <div class="menu-card-desc">${item.desc[lang]||item.desc.cs}</div>
+        <div class="menu-card-price">${item.price}</div>
+      </div>`;
+    grid.appendChild(div);
+  });
+}
+renderMenu();
+
+/* ═══════════════════════════════════════
+   FORM
+═══════════════════════════════════════ */
+function submitForm(){
+  const name = document.getElementById('fName').value;
+  const phone = document.getElementById('fPhone').value;
+  const date = document.getElementById('fDate').value;
+  const time = document.getElementById('fTime').value;
+  if(!name||!phone||!date||!time){
+    const msgs={cs:'Vyplňte prosím všechna povinná pole.',en:'Please fill in all required fields.',de:'Bitte füllen Sie alle Pflichtfelder aus.',ru:'Пожалуйста, заполните все обязательные поля.'};
+    alert(msgs[lang]);return;
+  }
+  document.getElementById('formContainer').style.display='none';
+  const s = document.getElementById('formSuccess');
+  s.style.display='block';
+  s.style.animation='fadeInUp 0.6s ease';
+}
+
+/* Set min date to today */
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('fDate').min = today;
+</script>
+</body>
+</html>
